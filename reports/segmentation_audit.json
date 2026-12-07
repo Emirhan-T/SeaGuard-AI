@@ -1,0 +1,29 @@
+{
+  "classes": {
+    "0": "obstacle",
+    "1": "water",
+    "2": "sky",
+    "255": "ignore"
+  },
+  "splits": {
+    "train": {
+      "images": 2605,
+      "pixels": {
+        "0": 693230306,
+        "1": 1591088074,
+        "2": 1297179026,
+        "255": 8655086
+      }
+    },
+    "val": {
+      "images": 198,
+      "pixels": {
+        "0": 70187566,
+        "1": 145371502,
+        "2": 74973914,
+        "255": 4149578
+      }
+    }
+  },
+  "policy": "Original semantic train/val, including crowd frames. Ignore=255. No test labels used."
+}

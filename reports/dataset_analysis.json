@@ -1,0 +1,34 @@
+{
+  "filename_prefix_overlap": [],
+  "prefix_rule": "Image stem without last underscore-separated frame number; heuristic only, not verified scene IDs.",
+  "warning": "No identical images does not establish independent filming sources. Keep a separate real video for final demo/evaluation.",
+  "swimmer_short_side_bins": [
+    "<4",
+    "4\u20137",
+    "8\u201315",
+    "16\u201331",
+    "32\u201363",
+    "64\u2013127",
+    "128+"
+  ],
+  "swimmer_counts": {
+    "train": [
+      10,
+      80,
+      97,
+      72,
+      48,
+      17,
+      3
+    ],
+    "val": [
+      2,
+      2,
+      11,
+      2,
+      3,
+      1,
+      0
+    ]
+  }
+}

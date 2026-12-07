@@ -1,0 +1,5 @@
+# Eski YOLO/ByteTrack denemeleri için; ana segmentasyon hattı kullanmaz.
+-r requirements.txt
+ultralytics==8.4.228
+lap==0.5.14
+scipy>=1.13,<2

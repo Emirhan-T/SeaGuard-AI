@@ -1,0 +1,9 @@
+{
+  "polygon": [[0.25, 0.45], [0.75, 0.45], [1.0, 1.0], [0.0, 1.0]],
+  "obstacle_probability": 0.6,
+  "min_pixels": 16,
+  "min_region_fraction": 0.0001,
+  "dwell_seconds": 0.5,
+  "min_observations": 3,
+  "note": "Başlangıç eşikleri: henüz gerçek videoyla ayarlanmadı. Bölgedeki engel kanıtı ölçülür; nesne kimliği, mesafe veya çarpışma olasılığı değildir."
+}
