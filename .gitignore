@@ -17,5 +17,6 @@ reports/*
 !reports/data_manifest.json
 !reports/data_audit.json
 !reports/segmentation_audit.json
+!reports/lars_v1_results.json
 !reports/dataset_analysis.json
 !reports/dataset_analysis.png

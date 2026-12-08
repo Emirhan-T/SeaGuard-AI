@@ -16,7 +16,10 @@ Eski `dist/windows_code.zip` ana proje için kullanılmamalı.
   piksel metrikleri, küçük nesne kapsama ölçümü, video segmentasyonu ve uyarı.
 - **Kontrol edildi:** 2605 eğitim ve 198 doğrulama görüntüsü/semantic maskesi;
   Mac MPS'te sekiz görüntüyle bir epoch eğitim; CPU'da değerlendirme ve video.
-- **Henüz yapılmadı:** tam eğitim, MODD2/MODS üzerinde uygun bağımsız test,
+- **Tamamlandı:** RTX 5080 üzerinde 40 epoch sıfırdan eğitim; en iyi model
+  37. epoch (512×896 doğrulama mIoU %90,78). Orijinal çözünürlükte 198
+  doğrulama görüntüsü üzerinde mIoU %91,72, engel IoU %86,28.
+- **Henüz yapılmadı:** MODD2/MODS üzerinde uygun bağımsız test,
   olay etiketli gerçek videoda yanlış alarm oranı ve eşik ayarı.
 - **Ek hedef:** süre kalırsa LaRS kutuları / SeaDronesSee ile nesne türü ayrımı.
 
@@ -123,14 +126,29 @@ veya takip başarısı değildir. İki ayrı durum raporlanır: modelin teknik
 kontrol olması ve girdinin sentetik olması. Bu kayıtları dersin başarı
 sonuçları olarak sunmayın.
 
-## Windows / RTX 5080: yarın uygulanacak adımlar
+## Windows / RTX 5080
 
-Windows komutları bu Mac'te çalıştırılamadı; CUDA kontrolü geçmeden tam
- eğitim başlatılmamalı. Python 3.12 ve uygun NVIDIA sürücüsü gerekir.
+7 Aralık 2026 tarihinde Windows 11 / RTX 5080 (16 GB) üzerinde Python
+3.12.10 ve PyTorch 2.11.0+cu128 ile CUDA matris kontrolü ve 28 birim testi
+geçti. Resmî LaRS v1.0.0 arşivleri yeniden indirildi; manifestteki 9620
+dosyanın SHA256 kontrolü ve 2605 train / 198 val maske denetimi geçti.
+Sekiz train / dört val görüntüsüyle 96×160 çözünürlükte bir epoch CUDA
+eğitimi ve checkpoint değerlendirmesi tamamlandı. Bu yalnızca teknik
+kontroldür; tam eğitim sonucu değildir. Ayrıca 512×896 çözünürlük ve batch 4
+ile 16 train / 4 val görüntüsünde bir epoch CUDA kontrolü geçti (16,65 saniye;
+bu süre tam veri eğitiminin süresi değildir). Kurulan sürümler
+`requirements-windows.lock.txt` içinde kayıtlıdır.
 
-`dist/windows_segmentation_code.zip` dosyasını Windows'ta açın, orijinal
-`Data` klasörünü yanına kopyalayın. Data ZIP'te yoktur. `.venv`, `datasets`
-ve `runs` taşınmaz. Paket hazır ağırlık içermez.
+CUDA kontrolü geçmeden tam eğitim başlatılmamalı. Python 3.12 ve uygun
+NVIDIA sürücüsü gerekir.
+
+Depoyu klonlayın veya `dist/windows_segmentation_code.zip` paketini açın.
+`Data` klasörü Git deposunda ve kod ZIP'inde yoktur. Orijinal veriyi ayrıca
+taşıyın veya [resmî LaRS sayfasından](https://lojzezust.github.io/lars-dataset/)
+Images ve Annotations v1.0.0 arşivlerini indirin. Arşivlerin içeriğini sırasıyla
+`Data/lars_v1.0.0_images/` ve `Data/lars_v1.0.0_annotations/` altına açın;
+bu model için Sequence images paketi gerekmez. `.venv`, `datasets` ve `runs`
+taşınmaz. Paket hazır ağırlık içermez.
 
 PowerShell'de açtığınız proje klasöründe:
 
@@ -159,10 +177,40 @@ Geçerse, tüm veriyle rastgele başlangıçtan ilk asıl eğitim:
 .\.venv\Scripts\python.exe -m pip freeze > requirements-windows.lock.txt
 ```
 
-Eğitim süresi ve bu ayarların Windows VRAM kullanımı ölçülmedi. Bellek
-hatasında batch 2'ye düşürülür. Yeni eğitim yeni çıktı klasörü ister.
+40 epoch tam eğitim yaklaşık 79,4 dakika sürdü; tepe VRAM kullanımı ölçülmedi.
+Bellek hatasında batch 2'ye düşürülür. Yeni eğitim yeni çıktı klasörü ister.
 Günlükte batch ilerlemesi, eğitim/doğrulama kaybı ve mIoU görünür. `best.pt`
 ve `last.pt` ile birlikte tam yapılandırma/örnek listesi kaydedilir.
+
+## İlk tam eğitim ve değerlendirme sonucu
+
+MarineSegNet-v1, hazır ağırlık kullanmadan 2605 train görüntüsüyle 40 epoch
+eğitildi (seed 42, batch 4, giriş 512×896). Model seçimi 198 val görüntüsünün
+mIoU değerine göre yapıldı. `best.pt` 37. epoch'u, `last.pt` 40. epoch'u tutar.
+
+| Ölçüm | En iyi model, orijinal çözünürlükte val |
+|---|---:|
+| mIoU | %91,72 |
+| Engel IoU | %86,28 |
+| Su IoU | %93,59 |
+| Gökyüzü IoU | %95,29 |
+| Engel precision / recall | %89,61 / %95,88 |
+| Küçük nesne kapsama | 308 / 526 (%58,56) |
+
+Küçük nesne kapsama, kısa kutu kenarı 16 pikselden küçük dinamik nesnelerin
+en az yarısının engel tahmin edilmesini ölçer; resmî nesne tespit recall'u
+değildir. Yüksek piksel puanı küçük nesnelerde aynı başarıyı garanti etmez.
+İncelenen örneklerde su yansımalarında yanlış engel tahminleri görüldü.
+
+Eğitim sırasında en iyi mIoU %90,78 idi. Yukarıdaki %91,72, tahminlerin
+orijinal çözünürlüğe taşınmasıyla hesaplandı; değerlendirme yöntemleri farklıdır.
+Bu sonuçlar model seçimi yapılan LaRS val kümesindedir; bağımsız test veya
+gerçek video alarm başarısı değildir. Gerçek video testi henüz yapılmadı.
+
+Sayısal sonuçlar, epoch geçmişi ve checkpoint SHA256 bilgileri
+`reports/lars_v1_results.json` içindedir. Veri, önizleme görüntüleri, sanal
+ortam ve model ağırlıkları Git deposuna dahil değildir; ağırlıklar yerelde
+`runs/segmentation/lars_v1/` altında saklanır.
 
 ## Değerlendirmeyi nasıl okuyacağız?
 
