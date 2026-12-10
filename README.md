@@ -208,9 +208,16 @@ Bu sonuçlar model seçimi yapılan LaRS val kümesindedir; bağımsız test vey
 gerçek video alarm başarısı değildir. Gerçek video testi henüz yapılmadı.
 
 Sayısal sonuçlar, epoch geçmişi ve checkpoint SHA256 bilgileri
-`reports/lars_v1_results.json` içindedir. Veri, önizleme görüntüleri, sanal
-ortam ve model ağırlıkları Git deposuna dahil değildir; ağırlıklar yerelde
-`runs/segmentation/lars_v1/` altında saklanır.
+`reports/lars_v1_results.json` içindedir. En iyi model
+[`runs/segmentation/lars_v1/best.pt`](runs/segmentation/lars_v1/best.pt)
+ve [ayrıntılı değerlendirme raporu](runs/segmentation/lars_v1_eval/evaluation.json)
+Git deposuna eklenmiştir. Gerçek etiket (sol) / tahmin (sağ) karşılaştırmaları:
+[örnek 1](runs/segmentation/lars_v1_eval/preview_1.jpg),
+[örnek 2](runs/segmentation/lars_v1_eval/preview_2.jpg),
+[örnek 3](runs/segmentation/lars_v1_eval/preview_3.jpg).
+Bu görseller LaRS değerlendirme sonuçlarını gösterir; veri kaynağı ve kullanım
+koşulları için [LaRS](https://lojzezust.github.io/lars-dataset/) sayfasına bakın.
+Veri seti, sanal ortam, diğer eğitim çıktıları ve `last.pt` yerelde kalır.
 
 ## Değerlendirmeyi nasıl okuyacağız?
 

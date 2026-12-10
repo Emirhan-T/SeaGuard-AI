@@ -1,0 +1,64 @@
+{
+  "confusion_matrix": [
+    [
+      67294156,
+      2398753,
+      494657
+    ],
+    [
+      5921778,
+      139008842,
+      440882
+    ],
+    [
+      1884353,
+      758096,
+      72331465
+    ]
+  ],
+  "per_class": [
+    {
+      "class": "obstacle",
+      "pixels": 70187566,
+      "iou": 0.8628153118578287,
+      "precision": 0.8960572414323796,
+      "recall": 0.958776031640704
+    },
+    {
+      "class": "water",
+      "pixels": 145371502,
+      "iou": 0.9359077985050813,
+      "precision": 0.9777945791435713,
+      "recall": 0.9562317241518217
+    },
+    {
+      "class": "sky",
+      "pixels": 74973914,
+      "iou": 0.9528650535790318,
+      "precision": 0.9872311006466158,
+      "recall": 0.9647550880163466
+    }
+  ],
+  "mean_iou": 0.9171960546473139,
+  "pixel_accuracy": 0.9590458924212605,
+  "integration_only": false,
+  "partial_evaluation": false,
+  "images": 198,
+  "device": "cuda",
+  "input_size": [
+    512,
+    896
+  ],
+  "evaluation_resolution": "original image; ignore pixels excluded",
+  "small_instance_coverage": {
+    "definition": "Dynamic non-crowd instances with shortest original bbox side <16px; covered if >=50% of valid instance pixels predicted obstacle.",
+    "total": 526,
+    "covered": 308,
+    "recall": 0.5855513307984791,
+    "warning": "Custom diagnostic; not object detection AP or official MODS recall. All-obstacle prediction can achieve 100% here; examine obstacle precision too."
+  },
+  "wall_time_s": 15.665287800133228,
+  "end_to_end_images_per_s": 12.639410301693664,
+  "speed_note": "Includes IO, metrics and previews; not isolated network inference speed.",
+  "video_false_alarm_rate": "Not measured; requires annotated independent video."
+}
