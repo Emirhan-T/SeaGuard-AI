@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "frozen_checkpoint_sha256": "348b018dfe97f17e171a0ce8105bb8d2771b318a7dafb6c4e6dfa5def82b5e50",
+  "selection_train_manifest_sha256": "ccf3c12151074bbe894c2419406d168580a1e1ad1b737f922648bccc3c02065f",
+  "selected_candidate_ids": [
+    "inhouse_seq_364_00141__65550",
+    "inhouse_seq_96_00080__196622",
+    "inhouse_seq_410_00284__65550",
+    "mit_seq_23_00215__1507342",
+    "mastr_0974_00009__65550",
+    "inhouse_seq_229_00094__65550",
+    "inhouse_seq_33_00459__131086",
+    "inhouse_seq_87_00129__327694",
+    "inhouse_seq_338_00049__589838",
+    "inhouse_seq_40_00060__917518",
+    "mit_seq_09_01029__65550",
+    "inhouse_seq_333_00030__458766",
+    "inhouse_seq_33_00390__131086",
+    "inhouse_seq_134_00269__65550",
+    "inhouse_seq_03_00106__196622",
+    "inhouse_seq_99_00247__262158",
+    "inhouse_seq_98_00259__262158",
+    "inhouse_seq_38_00100__131086",
+    "smd_seq02_00060__65550",
+    "inhouse_seq_352_00375__131086",
+    "inhouse_seq_403_00029__196622",
+    "inhouse_seq_345_00118__327694",
+    "inhouse_seq_359_00444__327694"
+  ],
+  "pool_probabilities": {
+    "base_full": 0.7,
+    "base_crop": 0.1,
+    "hard_full": 0.15,
+    "hard_crop": 0.05
+  },
+  "status": "prepared_not_trained",
+  "selection_note": "Assistant visual review of LaRS train-only buoy candidates; official masks reused; uncertain and redundant candidates excluded. No validation samples selected."
+}

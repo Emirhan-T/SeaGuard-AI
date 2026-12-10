@@ -54,7 +54,30 @@ ayrıca incelenmeli. Rastgelelik tohumları sabitlenir, cihazlar arasında
 birebir tekrarlanabilirlik garanti edilmez. Otomatik resume henüz yoktur;
 `last.pt` model ve optimizer durumunu arşivler, komut yeni eğitim başlatır.
 
+Hazırlanmış şamandıra paketiyle mevcut kendi modelimizden ek eğitim için
+ayrı `scripts/finetune_segmentation.py` komutu eklendi. Manifestleri ve
+SHA256 değerlerini doğrular; tam kare/kırpma örneklemesini dengeler.
+`--dry-run` eğitim yapmadan kontrol eder. İlk ek eğitim denemesi kullanıcı
+isteğiyle bir tamamlanmış epoch sonrasında durduruldu; 10 epoch tamamlanmadı.
+Sonraki `_02` koşusunda 10 ek epoch, V2 ve V3 paketleriyle ayrı ayrı 3 ek
+epoch kullanıcı tarafından tamamlandı. Hepsi orijinal 37. epoch modelinden
+başladı; birbirlerinin devamı değildir. V3'te 23 zor eğitim görüntüsüne sabit
+kotalar ayrıldı. Son V3 modeli dört MODD2 gövde tanı karesinin ikisinde
+iyileşti, ikisinde kötüleşti; tam kare val mIoU %90,78'den %90,25'e düştü.
+V2'nin son modeline göre dört karede de daha iyi, ancak orijinalin yerine
+geçmesini destekleyen tutarlı başarı yok. Orijinal model referans olarak korunur.
+[Güncel sonuçlar, artılar, eksiler ve sonraki adımlar](docs/BUOY_FINETUNE_RESULTS.md).
+[Koyu/oluklu örnekleme geçmişi](docs/DARK_BUOYS_SAMPLING.md),
+[üç manuel maske ve V2 ayrımı](docs/DARK_BUOY_MASKS_SPLIT.md),
+[V3 zor örnekler ve kotalar](docs/HARD_BUOYS_V3.md).
+LaRS val ve `kope81` tanı kareleri ek eğitim dışında korunur. Dört tanı
+karesi tekrar incelenmiş geliştirme verisidir; bağımsız test değildir.
+Video raporları `runs/experiments/` altında yereldir, Git'e dahil değildir.
+[Komutlar ve kontrol sonuçları](docs/FINETUNE.md).
+
 ## Veri
+
+[Ekip için veri kaynakları, indirme bağlantıları ve devralma notları](docs/DATA_SOURCES.md).
 
 Orijinaller `Data/` altında değişmeden kalır. YOLO dönüşümüne gerek yoktur.
 Segmentasyon doğrudan şu çiftleri okur:
@@ -205,7 +228,8 @@ değildir. Yüksek piksel puanı küçük nesnelerde aynı başarıyı garanti e
 Eğitim sırasında en iyi mIoU %90,78 idi. Yukarıdaki %91,72, tahminlerin
 orijinal çözünürlüğe taşınmasıyla hesaplandı; değerlendirme yöntemleri farklıdır.
 Bu sonuçlar model seçimi yapılan LaRS val kümesindedir; bağımsız test veya
-gerçek video alarm başarısı değildir. Gerçek video testi henüz yapılmadı.
+gerçek video alarm başarısı değildir. MODD2 kliplerinde geliştirme amaçlı
+video karşılaştırmaları yapıldı; olay etiketli bağımsız alarm testi yapılmadı.
 
 Sayısal sonuçlar, epoch geçmişi ve checkpoint SHA256 bilgileri
 `reports/lars_v1_results.json` içindedir. En iyi model

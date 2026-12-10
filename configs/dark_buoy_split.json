@@ -1,0 +1,33 @@
+{
+  "fixed_roles": {
+    "MODD2_kope71": "training: only the 3 explicitly annotated left frames; all other frames unlabelled/unlisted",
+    "MODD2_kope81": "development body validation only; entire recording family excluded from training",
+    "LaRS_train": "same filtered V1 membership, including existing inhouse_seq_378 images",
+    "LaRS_val": "V1 official 198 full frames + 27 diagnostic crop views, byte-identical manifest; inhouse_seq_273 stays val",
+    "MODD2_other_recordings": "unassigned, excluded from this package"
+  },
+  "training_started": false,
+  "push_performed": false,
+  "new_parent_images": 3,
+  "new_views": 6,
+  "new_independent_recording_groups": 1,
+  "label_values": {
+    "0": "visible obstacle body",
+    "1": "manually reviewed local water, including unambiguous reflection",
+    "255": "unlabelled or uncertain; ignored by loss"
+  },
+  "annotation_policy": "1px silhouette uncertainty; ambiguous waterline stripe and top opening ignored. Outside local ROI ignored. Three assistant-drafted polygons, visually checked; not expert ground truth.",
+  "validation_selection": "Existing full LaRS val only; kope81 scores reported separately as body coverage, not mIoU model selection. Already inspected development data, not fresh blind test.",
+  "limitations": [
+    "Recording prefix is conservative grouping, not proof of date/object independence.",
+    "Same physical buoy/site may occur in other recordings or LaRS; cross-dataset filming independence not established.",
+    "Only one new recording family; limited appearance diversity.",
+    "Using selected MODD2 frames for training means whole MODD2 is no longer an untouched independent benchmark."
+  ],
+  "checks": {
+    "train_val_diagnostic_source_groups_disjoint": true,
+    "train_val_diagnostic_exact_hashes_disjoint": true,
+    "original_val_manifest_byte_identical": true,
+    "new_pairs_loaded_and_preprocessed": 6
+  }
+}
