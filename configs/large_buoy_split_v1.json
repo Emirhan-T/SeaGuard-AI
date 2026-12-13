@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "fixed_recording_roles": {
+    "MODS_stru02": "train: only selected five annotated views; all remaining frames unlisted",
+    "MODS_kope103": "development_val: both selected views; entire family forbidden in future train for this split",
+    "MODS_kope104": "development_val: selected view; grouped with kope103 on same validation side",
+    "MODD2_kope81": "existing development diagnosis only; never train"
+  },
+  "validation_meaning": "additional partial-mask development validation, kept separate from existing 198 full-scene LaRS model-selection validation; not blind independent test",
+  "existing_train_val_unchanged": true,
+  "filming_independence": "not proven; pHash and exact hash checks alone cannot establish independent objects/days across datasets",
+  "recording_group_units": {
+    "MODS_stru02": "MODS_Stru02_review",
+    "MODS_kope103": "MODS_Koper_review",
+    "MODS_kope104": "MODS_Koper_review"
+  },
+  "no_training_or_push": true
+}

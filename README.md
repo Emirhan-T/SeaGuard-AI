@@ -75,6 +75,13 @@ karesi tekrar incelenmiş geliştirme verisidir; bağımsız test değildir.
 Video raporları `runs/experiments/` altında yereldir, Git'e dahil değildir.
 [Komutlar ve kontrol sonuçları](docs/FINETUNE.md).
 
+Sonraki MODS çalışmasında sekiz görünür gövde için manuel **kısmi** maskeler
+ve sabit train/geliştirme doğrulama kaynak ayrımı hazırlandı. Paket mevcut V3'e
+katılmadı; beş eğitim görüntüsü tek başına yeni eğitim için yeterli sayılmaz.
+[Maske, roller ve orijinal model ölçümü](docs/LARGE_BUOY_MASKS_SPLIT.md),
+[yaklaşma videosundaki bölgesel hata incelemesi](docs/BUOY_APPROACH_AUDIT.md)
+ve [farklı kayıtlarda benzer hata aramasının sonucu](docs/BUOY_CONFUSION_SEARCH.md).
+
 ## Veri
 
 [Ekip için veri kaynakları, indirme bağlantıları ve devralma notları](docs/DATA_SOURCES.md).

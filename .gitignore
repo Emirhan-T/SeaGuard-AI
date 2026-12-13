@@ -3,6 +3,7 @@
 __pycache__/
 *.pyc
 .DS_Store
+desktop.ini
 Data/
 datasets/
 runs/
